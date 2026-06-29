@@ -181,11 +181,12 @@ This section is intentionally reset for re-execution. The prior run is considere
      - Public facade API remains source-compatible for common usage (`ui.button`, etc.).
    - Completed 2026-06-29: converted `crates/egui` to an explicit facade (`core` + `components` + root re-exports + `prelude`), moved lingering `debug_text`/`introspection` implementation modules into `egui-core/src`, and validated `cargo check -p egui` plus `cargo check --workspace`.
 
-5. **[ ] Phase 5: Dependents, validation, docs, and migration safety**
+5. **[x] Phase 5: Dependents, validation, docs, and migration safety**
    - Validate internal dependents (`eframe`, `egui-winit`, `egui-wgpu`, `egui_glow`, `egui_extras`, `egui_demo_lib`, `egui_demo_app`, `egui_kittest`).
    - Add/maintain focused facade compatibility tests (`tests/egui_tests/tests/facade_compat.rs`).
    - Refresh root `MIGRATION.md` with old -> new mapping and explicit import guidance.
    - Update `README.md`, crate READMEs, and `ARCHITECTURE.md` to match the final boundaries.
+   - Completed 2026-06-29: validated `cargo check` for all listed dependent crates, added facade compatibility coverage in `tests/egui_tests/tests/facade_compat.rs`, refreshed root migration guidance, and updated root architecture/readme docs for final `egui` facade + `egui-core`/`egui-components` boundaries.
 
 ## How To Validate Correctness
 

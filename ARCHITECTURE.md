@@ -5,11 +5,17 @@ Also see [`CONTRIBUTING.md`](CONTRIBUTING.md) for what to do before opening a PR
 
 
 ## Crate overview
-The crates in this repository are: `egui, emath, epaint, epaint_default_fonts, egui_extras, egui-winit, egui_glow, egui-wgpu, egui_demo_lib, egui_demo_app`.
+The crates in this repository are: `egui, egui-core, egui-components, emath, epaint, epaint_default_fonts, egui_extras, egui-winit, egui_glow, egui-wgpu, egui_demo_lib, egui_demo_app, egui_kittest`.
 
-### `egui`: The main GUI library.
+### `egui`: compatibility facade
 Example code: `if ui.button("Click me").clicked() { … }`
-This is the crate where the bulk of the code is at. `egui` depends only on `emath` and `epaint`.
+`egui` re-exports APIs from `egui-core` and `egui-components` to preserve batteries-included ergonomics and import compatibility.
+
+### `egui-core`: immediate-mode substrate
+Owns semantic/core UI behavior and types such as `Context`, `Ui`, `Response`, input/layout/state, and painting-facing primitives.
+
+### `egui-components`: default widgets and containers
+Owns default widgets/containers and extension traits that provide convenience helpers on `Ui` (`button`, `checkbox`, `text_edit_singleline`, `menu_button`, etc).
 
 ### `emath`: minimal 2D math library
 Examples: `Vec2, Pos2, Rect, lerp, remap`

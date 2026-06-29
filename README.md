@@ -72,6 +72,15 @@ If you want to integrate egui into an existing engine, go to the [Integrations](
 
 If you have questions, use [GitHub Discussions](https://github.com/emilk/egui/discussions). There is also [an egui discord server](https://discord.gg/JFcEma9bJq). If you want to contribute to egui, please read the [Contributing Guidelines](https://github.com/emilk/egui/blob/main/CONTRIBUTING.md).
 
+## Crate boundaries
+
+`egui` is now a compatibility facade over:
+
+- [`egui-core`](https://github.com/emilk/egui/tree/main/crates/egui-core): substrate types and behavior (`Context`, `Ui`, layout/input/response/painting primitives).
+- [`egui-components`](https://github.com/emilk/egui/tree/main/crates/egui-components): default widgets/containers and `Ui` helper extension traits.
+
+Most app code can keep using `egui` directly. For explicit split imports and old-to-new mapping, see [`MIGRATION.md`](./MIGRATION.md).
+
 ## Demo
 
 [Click to run egui web demo](https://www.egui.rs/#demo) (works in any browser with Wasm and WebGL support). Uses [`eframe`](https://github.com/emilk/egui/tree/main/crates/eframe).
