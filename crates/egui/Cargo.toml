@@ -27,48 +27,49 @@ rustdoc-args = ["--generate-link-to-definition"]
 default = ["default_fonts"]
 
 ## [`bytemuck`](https://docs.rs/bytemuck) enables you to cast [`epaint::Vertex`], [`emath::Vec2`] etc to `&[u8]`.
-bytemuck = ["epaint/bytemuck", "egui-core/bytemuck"]
+bytemuck = ["epaint/bytemuck", "egui-core/bytemuck", "egui-components/bytemuck"]
 
 ## Show a debug-ui on hover including the stacktrace to the hovered item.
 ## This is very useful in finding the code that creates a part of the UI.
 ## Does not work on web.
-callstack = ["dep:backtrace", "egui-core/callstack"]
+callstack = ["dep:backtrace", "egui-core/callstack", "egui-components/callstack"]
 
 ## [`cint`](https://docs.rs/cint) enables interoperability with other color libraries.
-cint = ["epaint/cint", "egui-core/cint"]
+cint = ["epaint/cint", "egui-core/cint", "egui-components/cint"]
 
 ## Enable the [`hex_color`] macro.
-color-hex = ["epaint/color-hex", "egui-core/color-hex"]
+color-hex = ["epaint/color-hex", "egui-core/color-hex", "egui-components/color-hex"]
 
 ## If set, egui will use `include_bytes!` to bundle some fonts.
 ## If you plan on specifying your own fonts you may disable this feature.
-default_fonts = ["epaint/default_fonts", "egui-core/default_fonts"]
+default_fonts = ["epaint/default_fonts", "egui-core/default_fonts", "egui-components/default_fonts"]
 
 ## [`mint`](https://docs.rs/mint) enables interoperability with other math libraries such as [`glam`](https://docs.rs/glam) and [`nalgebra`](https://docs.rs/nalgebra).
-mint = ["epaint/mint", "egui-core/mint"]
+mint = ["epaint/mint", "egui-core/mint", "egui-components/mint"]
 
 ## Enable persistence of memory (window positions etc).
-persistence = ["serde", "epaint/serde", "ron", "egui-core/persistence"]
+persistence = ["serde", "epaint/serde", "ron", "egui-core/persistence", "egui-components/persistence"]
 
 
 ## Enable parallel tessellation using [`rayon`](https://docs.rs/rayon).
 ##
 ## This can help performance for graphics-intense applications.
-rayon = ["epaint/rayon", "egui-core/rayon"]
+rayon = ["epaint/rayon", "egui-core/rayon", "egui-components/rayon"]
 
 ## Allow serialization using [`serde`](https://docs.rs/serde).
-serde = ["dep:serde", "epaint/serde", "accesskit/serde", "egui-core/serde"]
+serde = ["dep:serde", "epaint/serde", "accesskit/serde", "egui-core/serde", "egui-components/serde"]
 
 ## Change Vertex layout to be compatible with unity
-unity = ["epaint/unity", "egui-core/unity"]
+unity = ["epaint/unity", "egui-core/unity", "egui-components/unity"]
 
 ## Override and disable the unity feature
 ## This exists, so that when testing with --all-features, snapshots render correctly.
-_override_unity = ["epaint/_override_unity", "egui-core/_override_unity"]
+_override_unity = ["epaint/_override_unity", "egui-core/_override_unity", "egui-components/_override_unity"]
 
 
 [dependencies]
 egui-core = { workspace = true, default-features = false }
+egui-components = { workspace = true, default-features = false }
 emath = { workspace = true, default-features = false }
 epaint = { workspace = true, default-features = false }
 

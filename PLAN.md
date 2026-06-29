@@ -155,7 +155,7 @@ This section is intentionally reset for re-execution. The prior run is considere
      - `egui-core/Cargo.toml` does not use `[lib].path = "../egui/src/lib.rs"` (or equivalent cross-crate lib path hack).
    - Completed 2026-06-29: moved substrate modules with `git mv`, materialized `egui-core/src/lib.rs`, removed `lib.path` indirection, and validated `cargo check -p egui-core` and `cargo check -p egui`.
 
-2. **[ ] Phase 2: Materialize `egui-components` ownership**
+2. **[x] Phase 2: Materialize `egui-components` ownership**
    - Move/retain all default widgets, containers, and `layout/grid.rs` in `crates/egui-components/src`.
    - Ensure components depend on `egui-core` types rather than reaching into `egui` internals.
    - Keep deprecated/compat helpers in components where applicable.
@@ -163,6 +163,7 @@ This section is intentionally reset for re-execution. The prior run is considere
    - **Phase 2 acceptance gate (hard fail if unmet):**
      - `egui-components/Cargo.toml` does not compile by pointing to `../egui/src/lib.rs`.
      - `Button`, `Checkbox`, `Window`, `Grid`, `TextEdit` resolve from `egui-components` exports.
+   - Completed 2026-06-29: moved `widgets/*`, `containers/*`, and `grid.rs` into `crates/egui-components/src` with `git mv`, added `egui-components/src/lib.rs`, and rewired `egui`/`egui-core` to compile with component ownership in the new crate.
 
 3. **[ ] Phase 3: Extract `Ui` helper surface to extension traits**
    - Implement grouped traits in `egui-components` (`UiTextExt`, `UiWidgetsExt`, `UiColorExt`, `UiContainersExt`, `UiMenuExt`).

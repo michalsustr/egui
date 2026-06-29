@@ -9,6 +9,7 @@ members = [
   "crates/egui_inspection",
   "crates/egui_kittest",
   "crates/egui-core",
+  "crates/egui-components",
   "crates/egui-wgpu",
   "crates/egui-winit",
   "crates/egui",
@@ -62,6 +63,7 @@ ecolor = { version = "0.35.0", path = "crates/ecolor", default-features = false 
 epaint = { version = "0.35.0", path = "crates/epaint", default-features = false }
 epaint_default_fonts = { version = "0.35.0", path = "crates/epaint_default_fonts" }
 egui-core = { version = "0.35.0", path = "crates/egui-core", default-features = false }
+egui-components = { version = "0.35.0", path = "crates/egui-components", default-features = false }
 egui = { version = "0.35.0", path = "crates/egui", default-features = false }
 egui-winit = { version = "0.35.0", path = "crates/egui-winit", default-features = false }
 egui_extras = { version = "0.35.0", path = "crates/egui_extras", default-features = false }

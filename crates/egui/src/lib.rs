@@ -2,7 +2,16 @@
 #![cfg_attr(feature = "document-features", doc = document_features::document_features!())]
 
 pub use egui_core as core;
-pub use egui_core::*;
+pub use egui_components as components;
+pub use egui_components::*;
+
+/// A small set of emoji/icon string constants used by demos and examples.
+pub mod special_emojis {
+    pub const GITHUB: &str = "🐙";
+    pub const OS_APPLE: &str = "";
+    pub const OS_LINUX: &str = "🐧";
+    pub const OS_WINDOWS: &str = "⊞";
+}
 
 /// Helper function that adds a label when compiling with debug assertions enabled.
 pub fn warn_if_debug_build(ui: &mut crate::Ui) {
