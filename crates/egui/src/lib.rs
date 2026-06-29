@@ -391,11 +391,13 @@
 mod animation_manager;
 mod atomics;
 pub mod cache;
+#[path = "../../egui-components/src/containers/mod.rs"]
 pub mod containers;
 mod context;
 mod data;
 pub mod debug_text;
 mod drag_and_drop;
+#[path = "../../egui-components/src/layout/grid.rs"]
 pub(crate) mod grid;
 pub mod gui_zoom;
 mod hit_test;
@@ -425,6 +427,7 @@ pub mod viewport;
 mod widget_rect;
 pub mod widget_style;
 pub mod widget_text;
+#[path = "../../egui-components/src/widgets/mod.rs"]
 pub mod widgets;
 
 #[cfg(feature = "callstack")]

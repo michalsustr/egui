@@ -138,13 +138,14 @@ Core rule: no direct dependency on concrete default component implementations.
 - This applies to all moved modules (`widgets/*`, `containers/*`, `grid.rs`, and any moved tests/docs).
 - Only newly created files should be added normally; only relocations must use `git mv`.
 
-1. **Scaffold split crates + extract core + move components**
+1. **[x] Scaffold split crates + extract core + move components**
    - Add crates: `crates/egui-core`, `crates/egui-components`.
    - Update root `Cargo.toml` workspace members and workspace dependencies.
    - Make `egui-core` build from the current `egui` source tree (initially via path-based compatibility wiring if needed).
    - Relocate `widgets/*`, `containers/*`, and `grid.rs` into `crates/egui-components` using `git mv`.
    - Place grid under `crates/egui-components/src/layout/grid.rs`.
    - Keep temporary compatibility wiring until the facade migration is complete.
+   - Note: completed by scaffolding `egui-core`/`egui-components`, moving modules with `git mv`, and path-wiring `crates/egui/src/lib.rs` to the relocated component sources for compile-stable compatibility.
 
 2. **Move `Ui` shortcuts to extension traits**
    - Add `egui-components` `Ui` extension traits grouped by concern (`UiTextExt`, `UiWidgetsExt`, `UiColorExt`, `UiContainersExt`, `UiMenuExt`).
