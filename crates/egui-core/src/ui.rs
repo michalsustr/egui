@@ -3,7 +3,6 @@
 
 use std::{any::Any, ops::Deref, sync::Arc};
 
-use crate::containers::menu;
 use crate::widget_style::{HasClasses as _, ROOT_CLASS};
 use crate::{IdSource, containers::*, ecolor::*, layout::*, placer::Placer, widgets::*, *};
 use emath::GuiRounding as _;
@@ -1693,7 +1692,7 @@ impl Ui {
     /// ```
     #[inline]
     pub fn label(&mut self, text: impl Into<WidgetText>) -> Response {
-        Label::new(text).ui(self)
+        crate::ui_extensions::UiTextExt::label(self, text)
     }
 
     /// Show colored text.
@@ -1704,49 +1703,49 @@ impl Ui {
         color: impl Into<Color32>,
         text: impl Into<RichText>,
     ) -> Response {
-        Label::new(text.into().color(color)).ui(self)
+        crate::ui_extensions::UiTextExt::colored_label(self, color, text)
     }
 
     /// Show large text.
     ///
     /// Shortcut for `ui.label(RichText::new(text).heading())`
     pub fn heading(&mut self, text: impl Into<RichText>) -> Response {
-        Label::new(text.into().heading()).ui(self)
+        crate::ui_extensions::UiTextExt::heading(self, text)
     }
 
     /// Show monospace (fixed width) text.
     ///
     /// Shortcut for `ui.label(RichText::new(text).monospace())`
     pub fn monospace(&mut self, text: impl Into<RichText>) -> Response {
-        Label::new(text.into().monospace()).ui(self)
+        crate::ui_extensions::UiTextExt::monospace(self, text)
     }
 
     /// Show text as monospace with a gray background.
     ///
     /// Shortcut for `ui.label(RichText::new(text).code())`
     pub fn code(&mut self, text: impl Into<RichText>) -> Response {
-        Label::new(text.into().code()).ui(self)
+        crate::ui_extensions::UiTextExt::code(self, text)
     }
 
     /// Show small text.
     ///
     /// Shortcut for `ui.label(RichText::new(text).small())`
     pub fn small(&mut self, text: impl Into<RichText>) -> Response {
-        Label::new(text.into().small()).ui(self)
+        crate::ui_extensions::UiTextExt::small(self, text)
     }
 
     /// Show text that stand out a bit (e.g. slightly brighter).
     ///
     /// Shortcut for `ui.label(RichText::new(text).strong())`
     pub fn strong(&mut self, text: impl Into<RichText>) -> Response {
-        Label::new(text.into().strong()).ui(self)
+        crate::ui_extensions::UiTextExt::strong(self, text)
     }
 
     /// Show text that is weaker (fainter color).
     ///
     /// Shortcut for `ui.label(RichText::new(text).weak())`
     pub fn weak(&mut self, text: impl Into<RichText>) -> Response {
-        Label::new(text.into().weak()).ui(self)
+        crate::ui_extensions::UiTextExt::weak(self, text)
     }
 
     /// Looks like a hyperlink.
@@ -1764,7 +1763,7 @@ impl Ui {
     /// See also [`Link`].
     #[must_use = "You should check if the user clicked this with `if ui.link(…).clicked() { … } "]
     pub fn link(&mut self, text: impl Into<WidgetText>) -> Response {
-        Link::new(text).ui(self)
+        crate::ui_extensions::UiTextExt::link(self, text)
     }
 
     /// Link to a web page.
@@ -1779,7 +1778,7 @@ impl Ui {
     ///
     /// See also [`Hyperlink`].
     pub fn hyperlink(&mut self, url: impl ToString) -> Response {
-        Hyperlink::new(url).ui(self)
+        crate::ui_extensions::UiTextExt::hyperlink(self, url)
     }
 
     /// Shortcut for `add(Hyperlink::from_label_and_url(label, url))`.
@@ -1792,7 +1791,7 @@ impl Ui {
     ///
     /// See also [`Hyperlink`].
     pub fn hyperlink_to(&mut self, label: impl Into<WidgetText>, url: impl ToString) -> Response {
-        Hyperlink::from_label_and_url(label, url).ui(self)
+        crate::ui_extensions::UiTextExt::hyperlink_to(self, label, url)
     }
 
     /// No newlines (`\n`) allowed. Pressing enter key will result in the [`TextEdit`] losing focus (`response.lost_focus`).
@@ -1802,7 +1801,7 @@ impl Ui {
         &mut self,
         text: &mut S,
     ) -> Response {
-        TextEdit::singleline(text).ui(self)
+        crate::ui_extensions::UiTextExt::text_edit_singleline(self, text)
     }
 
     /// A [`TextEdit`] for multiple lines. Pressing enter key will create a new line.
@@ -1812,7 +1811,7 @@ impl Ui {
         &mut self,
         text: &mut S,
     ) -> Response {
-        TextEdit::multiline(text).ui(self)
+        crate::ui_extensions::UiTextExt::text_edit_multiline(self, text)
     }
 
     /// A [`TextEdit`] for code editing.
@@ -1821,7 +1820,7 @@ impl Ui {
     ///
     /// See also [`TextEdit::code_editor`].
     pub fn code_editor<S: widgets::text_edit::TextBuffer>(&mut self, text: &mut S) -> Response {
-        self.add(TextEdit::multiline(text).code_editor())
+        crate::ui_extensions::UiTextExt::code_editor(self, text)
     }
 
     /// Usage: `if ui.button("Click me").clicked() { … }`
@@ -1845,7 +1844,7 @@ impl Ui {
     #[must_use = "You should check if the user clicked this with `if ui.button(…).clicked() { … } "]
     #[inline]
     pub fn button<'a>(&mut self, atoms: impl IntoAtoms<'a>) -> Response {
-        Button::new(atoms).ui(self)
+        crate::ui_extensions::UiWidgetsExt::button(self, atoms)
     }
 
     /// A button as small as normal body text.
@@ -1855,7 +1854,7 @@ impl Ui {
     /// Shortcut for `add(Button::new(atoms).small())`
     #[must_use = "You should check if the user clicked this with `if ui.small_button(…).clicked() { … } "]
     pub fn small_button<'a>(&mut self, atoms: impl IntoAtoms<'a>) -> Response {
-        Button::new(atoms).small().ui(self)
+        crate::ui_extensions::UiWidgetsExt::small_button(self, atoms)
     }
 
     /// Show a checkbox.
@@ -1863,7 +1862,7 @@ impl Ui {
     /// See also [`Self::toggle_value`].
     #[inline]
     pub fn checkbox<'a>(&mut self, checked: &'a mut bool, atoms: impl IntoAtoms<'a>) -> Response {
-        Checkbox::new(checked, atoms).ui(self)
+        crate::ui_extensions::UiWidgetsExt::checkbox(self, checked, atoms)
     }
 
     /// Acts like a checkbox, but looks like a [`Button::selectable`].
@@ -1872,12 +1871,7 @@ impl Ui {
     ///
     /// See also [`Self::checkbox`].
     pub fn toggle_value<'a>(&mut self, selected: &mut bool, atoms: impl IntoAtoms<'a>) -> Response {
-        let mut response = self.selectable_label(*selected, atoms);
-        if response.clicked() {
-            *selected = !*selected;
-            response.mark_changed();
-        }
-        response
+        crate::ui_extensions::UiWidgetsExt::toggle_value(self, selected, atoms)
     }
 
     /// Show a [`RadioButton`].
@@ -1885,7 +1879,7 @@ impl Ui {
     #[must_use = "You should check if the user clicked this with `if ui.radio(…).clicked() { … } "]
     #[inline]
     pub fn radio<'a>(&mut self, selected: bool, atoms: impl IntoAtoms<'a>) -> Response {
-        RadioButton::new(selected, atoms).ui(self)
+        crate::ui_extensions::UiWidgetsExt::radio(self, selected, atoms)
     }
 
     /// Show a [`RadioButton`]. It is selected if `*current_value == selected_value`.
@@ -1913,12 +1907,7 @@ impl Ui {
         alternative: Value,
         atoms: impl IntoAtoms<'a>,
     ) -> Response {
-        let mut response = self.radio(*current_value == alternative, atoms);
-        if response.clicked() && *current_value != alternative {
-            *current_value = alternative;
-            response.mark_changed();
-        }
-        response
+        crate::ui_extensions::UiWidgetsExt::radio_value(self, current_value, alternative, atoms)
     }
 
     /// Show a label which can be selected or not.
@@ -1926,7 +1915,7 @@ impl Ui {
     /// See also [`Button::selectable`] and [`Self::toggle_value`].
     #[must_use = "You should check if the user clicked this with `if ui.selectable_label(…).clicked() { … } "]
     pub fn selectable_label<'a>(&mut self, checked: bool, text: impl IntoAtoms<'a>) -> Response {
-        Button::selectable(checked, text).ui(self)
+        crate::ui_extensions::UiWidgetsExt::selectable_label(self, checked, text)
     }
 
     /// Show selectable text. It is selected if `*current_value == selected_value`.
@@ -1941,12 +1930,7 @@ impl Ui {
         selected_value: Value,
         text: impl IntoAtoms<'a>,
     ) -> Response {
-        let mut response = self.selectable_label(*current_value == selected_value, text);
-        if response.clicked() && *current_value != selected_value {
-            *current_value = selected_value;
-            response.mark_changed();
-        }
-        response
+        crate::ui_extensions::UiWidgetsExt::selectable_value(self, current_value, selected_value, text)
     }
 
     /// Shortcut for `add(Separator::default())`
@@ -1954,7 +1938,7 @@ impl Ui {
     /// See also [`Separator`].
     #[inline]
     pub fn separator(&mut self) -> Response {
-        Separator::default().ui(self)
+        crate::ui_extensions::UiWidgetsExt::separator(self)
     }
 
     /// Shortcut for `add(Spinner::new())`
@@ -1962,45 +1946,20 @@ impl Ui {
     /// See also [`Spinner`].
     #[inline]
     pub fn spinner(&mut self) -> Response {
-        Spinner::new().ui(self)
+        crate::ui_extensions::UiWidgetsExt::spinner(self)
     }
 
     /// Modify an angle. The given angle should be in radians, but is shown to the user in degrees.
     /// The angle is NOT wrapped, so the user may select, for instance 720° = 2𝞃 = 4π
     pub fn drag_angle(&mut self, radians: &mut f32) -> Response {
-        let mut degrees = radians.to_degrees();
-        let mut response = self.add(DragValue::new(&mut degrees).speed(1.0).suffix("°"));
-
-        // only touch `*radians` if we actually changed the degree value
-        if degrees != radians.to_degrees() {
-            *radians = degrees.to_radians();
-            response.mark_changed();
-        }
-
-        response
+        crate::ui_extensions::UiWidgetsExt::drag_angle(self, radians)
     }
 
     /// Modify an angle. The given angle should be in radians,
     /// but is shown to the user in fractions of one Tau (i.e. fractions of one turn).
     /// The angle is NOT wrapped, so the user may select, for instance 2𝞃 (720°)
     pub fn drag_angle_tau(&mut self, radians: &mut f32) -> Response {
-        use std::f32::consts::TAU;
-
-        let mut taus = *radians / TAU;
-        let mut response = self.add(DragValue::new(&mut taus).speed(0.01).suffix("τ"));
-
-        if self.style().explanation_tooltips {
-            response =
-                response.on_hover_text("1τ = one turn, 0.5τ = half a turn, etc. 0.25τ = 90°");
-        }
-
-        // only touch `*radians` if we actually changed the value
-        if taus != *radians / TAU {
-            *radians = taus * TAU;
-            response.mark_changed();
-        }
-
-        response
+        crate::ui_extensions::UiWidgetsExt::drag_angle_tau(self, radians)
     }
 
     /// Show an image available at the given `uri`.
@@ -2031,7 +1990,7 @@ impl Ui {
     /// See also [`crate::Image`], [`crate::ImageSource`].
     #[inline]
     pub fn image<'a>(&mut self, source: impl Into<ImageSource<'a>>) -> Response {
-        Image::new(source).ui(self)
+        crate::ui_extensions::UiWidgetsExt::image(self, source)
     }
 }
 
@@ -2041,14 +2000,14 @@ impl Ui {
     ///
     /// If the user clicks the button, a full color picker is shown.
     pub fn color_edit_button_srgba(&mut self, srgba: &mut Color32) -> Response {
-        color_picker::color_edit_button_srgba(self, srgba, color_picker::Alpha::BlendOrAdditive)
+        crate::ui_extensions::UiColorExt::color_edit_button_srgba(self, srgba)
     }
 
     /// Shows a button with the given color.
     ///
     /// If the user clicks the button, a full color picker is shown.
     pub fn color_edit_button_hsva(&mut self, hsva: &mut Hsva) -> Response {
-        color_picker::color_edit_button_hsva(self, hsva, color_picker::Alpha::BlendOrAdditive)
+        crate::ui_extensions::UiColorExt::color_edit_button_hsva(self, hsva)
     }
 
     /// Shows a button with the given color.
@@ -2056,7 +2015,7 @@ impl Ui {
     /// If the user clicks the button, a full color picker is shown.
     /// The given color is in `sRGB` space.
     pub fn color_edit_button_srgb(&mut self, srgb: &mut [u8; 3]) -> Response {
-        color_picker::color_edit_button_srgb(self, srgb)
+        crate::ui_extensions::UiColorExt::color_edit_button_srgb(self, srgb)
     }
 
     /// Shows a button with the given color.
@@ -2064,7 +2023,7 @@ impl Ui {
     /// If the user clicks the button, a full color picker is shown.
     /// The given color is in linear RGB space.
     pub fn color_edit_button_rgb(&mut self, rgb: &mut [f32; 3]) -> Response {
-        color_picker::color_edit_button_rgb(self, rgb)
+        crate::ui_extensions::UiColorExt::color_edit_button_rgb(self, rgb)
     }
 
     /// Shows a button with the given color.
@@ -2072,10 +2031,7 @@ impl Ui {
     /// If the user clicks the button, a full color picker is shown.
     /// The given color is in `sRGBA` space with premultiplied alpha
     pub fn color_edit_button_srgba_premultiplied(&mut self, srgba: &mut [u8; 4]) -> Response {
-        let mut color = Color32::from_rgba_premultiplied(srgba[0], srgba[1], srgba[2], srgba[3]);
-        let response = self.color_edit_button_srgba(&mut color);
-        *srgba = color.to_array();
-        response
+        crate::ui_extensions::UiColorExt::color_edit_button_srgba_premultiplied(self, srgba)
     }
 
     /// Shows a button with the given color.
@@ -2084,11 +2040,7 @@ impl Ui {
     /// The given color is in `sRGBA` space without premultiplied alpha.
     /// If unsure what "premultiplied alpha" is, then this is probably the function you want to use.
     pub fn color_edit_button_srgba_unmultiplied(&mut self, srgba: &mut [u8; 4]) -> Response {
-        let mut rgba = Rgba::from_srgba_unmultiplied(srgba[0], srgba[1], srgba[2], srgba[3]);
-        let response =
-            color_picker::color_edit_button_rgba(self, &mut rgba, color_picker::Alpha::OnlyBlend);
-        *srgba = rgba.to_srgba_unmultiplied();
-        response
+        crate::ui_extensions::UiColorExt::color_edit_button_srgba_unmultiplied(self, srgba)
     }
 
     /// Shows a button with the given color.
@@ -2096,19 +2048,7 @@ impl Ui {
     /// If the user clicks the button, a full color picker is shown.
     /// The given color is in linear RGBA space with premultiplied alpha
     pub fn color_edit_button_rgba_premultiplied(&mut self, rgba_premul: &mut [f32; 4]) -> Response {
-        let mut rgba = Rgba::from_rgba_premultiplied(
-            rgba_premul[0],
-            rgba_premul[1],
-            rgba_premul[2],
-            rgba_premul[3],
-        );
-        let response = color_picker::color_edit_button_rgba(
-            self,
-            &mut rgba,
-            color_picker::Alpha::BlendOrAdditive,
-        );
-        *rgba_premul = rgba.to_array();
-        response
+        crate::ui_extensions::UiColorExt::color_edit_button_rgba_premultiplied(self, rgba_premul)
     }
 
     /// Shows a button with the given color.
@@ -2117,16 +2057,7 @@ impl Ui {
     /// The given color is in linear RGBA space without premultiplied alpha.
     /// If unsure, what "premultiplied alpha" is, then this is probably the function you want to use.
     pub fn color_edit_button_rgba_unmultiplied(&mut self, rgba_unmul: &mut [f32; 4]) -> Response {
-        let mut rgba = Rgba::from_rgba_unmultiplied(
-            rgba_unmul[0],
-            rgba_unmul[1],
-            rgba_unmul[2],
-            rgba_unmul[3],
-        );
-        let response =
-            color_picker::color_edit_button_rgba(self, &mut rgba, color_picker::Alpha::OnlyBlend);
-        *rgba_unmul = rgba.to_rgba_unmultiplied();
-        response
+        crate::ui_extensions::UiColorExt::color_edit_button_rgba_unmultiplied(self, rgba_unmul)
     }
 }
 
@@ -2144,7 +2075,7 @@ impl Ui {
     ///
     /// See also [`Self::scope`].
     pub fn group<R>(&mut self, add_contents: impl FnOnce(&mut Ui) -> R) -> InnerResponse<R> {
-        crate::Frame::group(self.style()).show(self, add_contents)
+        crate::ui_extensions::UiContainersExt::group(self, add_contents)
     }
 
     /// Create a child Ui with an explicit [`Id`].
@@ -2222,7 +2153,7 @@ impl Ui {
         heading: impl Into<WidgetText>,
         add_contents: impl FnOnce(&mut Ui) -> R,
     ) -> CollapsingResponse<R> {
-        CollapsingHeader::new(heading).show(self, add_contents)
+        crate::ui_extensions::UiContainersExt::collapsing(self, heading, add_contents)
     }
 
     /// Create a child ui which is indented to the right.
@@ -2789,12 +2720,7 @@ impl Ui {
         atoms: impl IntoAtoms<'a>,
         add_contents: impl FnOnce(&mut Ui) -> R,
     ) -> InnerResponse<Option<R>> {
-        let (response, inner) = if menu::is_in_menu(self) {
-            menu::SubMenuButton::new(atoms).ui(self, add_contents)
-        } else {
-            menu::MenuButton::new(atoms).ui(self, add_contents)
-        };
-        InnerResponse::new(inner.map(|i| i.inner), response)
+        crate::ui_extensions::UiMenuExt::menu_button(self, atoms, add_contents)
     }
 
     /// Create a menu button with an image that when clicked will show the given menu.
@@ -2823,15 +2749,7 @@ impl Ui {
         image: impl Into<Image<'a>>,
         add_contents: impl FnOnce(&mut Ui) -> R,
     ) -> InnerResponse<Option<R>> {
-        let (response, inner) = if menu::is_in_menu(self) {
-            menu::SubMenuButton::from_button(
-                Button::image(image).right_text(menu::SubMenuButton::RIGHT_ARROW),
-            )
-            .ui(self, add_contents)
-        } else {
-            menu::MenuButton::from_button(Button::image(image)).ui(self, add_contents)
-        };
-        InnerResponse::new(inner.map(|i| i.inner), response)
+        crate::ui_extensions::UiMenuExt::menu_image_button(self, image, add_contents)
     }
 
     /// Create a menu button with an image and a text that when clicked will show the given menu.
@@ -2861,16 +2779,7 @@ impl Ui {
         title: impl Into<WidgetText>,
         add_contents: impl FnOnce(&mut Ui) -> R,
     ) -> InnerResponse<Option<R>> {
-        let (response, inner) = if menu::is_in_menu(self) {
-            menu::SubMenuButton::from_button(
-                Button::image_and_text(image, title).right_text(menu::SubMenuButton::RIGHT_ARROW),
-            )
-            .ui(self, add_contents)
-        } else {
-            menu::MenuButton::from_button(Button::image_and_text(image, title))
-                .ui(self, add_contents)
-        };
-        InnerResponse::new(inner.map(|i| i.inner), response)
+        crate::ui_extensions::UiMenuExt::menu_image_text_button(self, image, title, add_contents)
     }
 }
 

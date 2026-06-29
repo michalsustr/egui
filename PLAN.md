@@ -165,11 +165,12 @@ This section is intentionally reset for re-execution. The prior run is considere
      - `Button`, `Checkbox`, `Window`, `Grid`, `TextEdit` resolve from `egui-components` exports.
    - Completed 2026-06-29: moved `widgets/*`, `containers/*`, and `grid.rs` into `crates/egui-components/src` with `git mv`, added `egui-components/src/lib.rs`, and rewired `egui`/`egui-core` to compile with component ownership in the new crate.
 
-3. **[ ] Phase 3: Extract `Ui` helper surface to extension traits**
+3. **[x] Phase 3: Extract `Ui` helper surface to extension traits**
    - Implement grouped traits in `egui-components` (`UiTextExt`, `UiWidgetsExt`, `UiColorExt`, `UiContainersExt`, `UiMenuExt`).
    - Move helper method implementations from core into trait impls.
    - In `egui-core::Ui`, keep only substrate semantics and minimal migration forwarding where strictly required.
    - Define end-state target to remove temporary forwarding in a follow-up cleanup commit if needed.
+   - Completed 2026-06-29: added grouped `Ui*Ext` traits in `egui-components/src/ui_extensions.rs`, exported them from crate root + `prelude`, and converted `egui-core::Ui` helper methods to forwarding shims into the new trait implementations.
 
 4. **[ ] Phase 4: Rebuild `egui` as compatibility facade only**
    - Make `crates/egui` depend on `egui-core` + `egui-components`.

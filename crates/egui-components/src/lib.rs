@@ -5,7 +5,9 @@
 pub use egui_core as core;
 pub use egui_core::*;
 
-pub mod layout;
+mod ui_extensions;
+pub use self::ui_extensions::*;
 
-pub use egui_core::containers;
-pub use egui_core::widgets;
+pub mod prelude {
+    pub use crate::{UiColorExt, UiContainersExt, UiMenuExt, UiTextExt, UiWidgetsExt};
+}

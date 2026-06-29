@@ -37,6 +37,8 @@ pub mod text_selection;
 pub mod introspection;
 mod ui;
 mod ui_builder;
+#[path = "../../egui-components/src/ui_extensions.rs"]
+mod ui_extensions;
 mod ui_stack;
 pub mod util;
 pub mod viewport;
