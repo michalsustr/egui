@@ -4,7 +4,7 @@
 //! * `ui.add(Label::new("Text").text_color(color::red));`
 //! * `if ui.add(Button::new("Click me")).clicked() { … }`
 
-use crate::{Response, Ui};
+use crate::Ui;
 
 mod button;
 mod checkbox;
@@ -40,60 +40,7 @@ pub use self::{
 
 // ----------------------------------------------------------------------------
 
-/// Anything implementing Widget can be added to a [`Ui`] with [`Ui::add`].
-///
-/// [`Button`], [`Label`], [`Slider`], etc all implement the [`Widget`] trait.
-///
-/// You only need to implement `Widget` if you care about being able to do `ui.add(your_widget);`.
-///
-/// Note that the widgets ([`Button`], [`TextEdit`] etc) are
-/// [builders](https://doc.rust-lang.org/1.0.0/style/ownership/builders.html),
-/// and not objects that hold state.
-///
-/// Tip: you can `impl Widget for &mut YourThing { }`.
-///
-/// `|ui: &mut Ui| -> Response { … }` also implements [`Widget`].
-#[must_use = "You should put this widget in a ui with `ui.add(widget);`"]
-pub trait Widget {
-    /// Allocate space, interact, paint, and return a [`Response`].
-    ///
-    /// Note that this consumes `self`.
-    /// This is because most widgets ([`Button`], [`TextEdit`] etc) are
-    /// [builders](https://doc.rust-lang.org/1.0.0/style/ownership/builders.html)
-    ///
-    /// Tip: you can `impl Widget for &mut YourObject { }`.
-    fn ui(self, ui: &mut Ui) -> Response;
-}
-
-/// This enables functions that return `impl Widget`, so that you can
-/// create a widget by just returning a lambda from a function.
-///
-/// For instance: `ui.add(slider_vec2(&mut vec2));` with:
-///
-/// ```
-/// pub fn slider_vec2(value: &mut egui::Vec2) -> impl egui::Widget + '_ {
-///    move |ui: &mut egui::Ui| {
-///        ui.horizontal(|ui| {
-///            ui.add(egui::Slider::new(&mut value.x, 0.0..=1.0).text("x"));
-///            ui.add(egui::Slider::new(&mut value.y, 0.0..=1.0).text("y"));
-///        })
-///        .response
-///    }
-/// }
-/// ```
-impl<F> Widget for F
-where
-    F: FnOnce(&mut Ui) -> Response,
-{
-    fn ui(self, ui: &mut Ui) -> Response {
-        self(ui)
-    }
-}
-
-/// Helper so that you can do e.g. `TextEdit::State::load`.
-pub trait WidgetWithState {
-    type State;
-}
+pub use crate::{Widget, WidgetWithState};
 
 // ----------------------------------------------------------------------------
 
