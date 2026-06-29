@@ -157,9 +157,10 @@ Core rule: no direct dependency on concrete default component implementations.
    - Add an `egui::prelude` (and/or root-level trait re-exports) so moved `Ui` methods remain easy to use.
    - Note: completed by adding `egui::core`, `egui::components`, and `egui::prelude` namespace re-exports while retaining existing root-level exports and trait re-exports for compatibility.
 
-4. **Update internal dependents**
+4. **[x] Update internal dependents**
    - Verify workspace and critical dependent crates build against the split architecture.
    - Update architecture/readme/crate docs to reflect new boundaries.
+   - Note: completed by validating `cargo check --workspace` plus targeted dependent checks (`eframe`, `egui-winit`, `egui-wgpu`, `egui_glow`), and updating architecture plus crate/readme docs to document `egui` facade vs `egui-core`/`egui-components` boundaries.
 
 5. **Validation and rollout safety**
    - Add focused facade compatibility tests in `tests/egui_tests/tests/` (e.g. a new `facade_compat.rs`) covering common helpers:

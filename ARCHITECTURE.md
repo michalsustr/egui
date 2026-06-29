@@ -5,11 +5,22 @@ Also see [`CONTRIBUTING.md`](CONTRIBUTING.md) for what to do before opening a PR
 
 
 ## Crate overview
-The crates in this repository are: `egui, emath, epaint, epaint_default_fonts, egui_extras, egui-winit, egui_glow, egui-wgpu, egui_demo_lib, egui_demo_app`.
+The crates in this repository are: `egui, egui-core, egui-components, emath, epaint, epaint_default_fonts, egui_extras, egui-winit, egui_glow, egui-wgpu, egui_demo_lib, egui_demo_app`.
 
-### `egui`: The main GUI library.
+### `egui`: compatibility facade for the split architecture
 Example code: `if ui.button("Click me").clicked() { … }`
-This is the crate where the bulk of the code is at. `egui` depends only on `emath` and `epaint`.
+
+`egui` keeps the familiar batteries-included API surface. It re-exports split namespaces (`egui::core`, `egui::components`, `egui::prelude`) while preserving root-level ergonomic imports for existing code.
+
+### `egui-core`: semantic substrate
+Examples: `Context, Ui, Response, Sense, Widget`
+
+`egui-core` contains input/layout/state/painting primitives and the minimal widget abstraction (`Widget`, `WidgetWithState`) needed for custom widgets. It intentionally avoids direct dependencies on built-in default widget/container implementations.
+
+### `egui-components`: built-in widgets, containers, and extension traits
+Examples: `Button, Window, ScrollArea, Grid, UiWidgetsExt`
+
+`egui-components` depends on `egui-core` and provides default component implementations plus extension traits that host moved `Ui` convenience methods.
 
 ### `emath`: minimal 2D math library
 Examples: `Vec2, Pos2, Rect, lerp, remap`
@@ -27,7 +38,7 @@ Embedded fonts (using `include_bytes!()`) for use by `epaint` in selecting defau
 Since the font files themselves are licensed differently from the `epaint` source code, this simplifies licenses for callers who disable the default fonts.
 
 ### `egui_extras`
-This adds additional features on top of `egui`.
+This adds additional features on top of the `egui` facade.
 
 ### `egui-winit`
 This crates provides bindings between [`egui`](https://github.com/emilk/egui) and [winit](https://crates.io/crates/winit).
@@ -47,7 +58,7 @@ The demo that you can see at <https://www.egui.rs> is using `eframe` to host the
 
 ### `egui_demo_lib`
 Depends on `egui`.
-This contains a bunch of uses of `egui` and looks like the ui code you would write for an `egui` app.
+This contains a bunch of uses of the facade (`egui`) and looks like the ui code you would write for an `egui` app.
 
 ### `egui_demo_app`
 Thin wrapper around `egui_demo_lib` so we can compile it to a web site or a native app executable.

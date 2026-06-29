@@ -72,6 +72,16 @@ If you want to integrate egui into an existing engine, go to the [Integrations](
 
 If you have questions, use [GitHub Discussions](https://github.com/emilk/egui/discussions). There is also [an egui discord server](https://discord.gg/JFcEma9bJq). If you want to contribute to egui, please read the [Contributing Guidelines](https://github.com/emilk/egui/blob/main/CONTRIBUTING.md).
 
+## Crate boundaries (split architecture)
+
+The repository now maintains a split architecture:
+
+- `egui-core`: semantic substrate (`Context`, `Ui`, interaction/layout/state primitives, painter/text primitives, and widget abstraction traits).
+- `egui-components`: built-in widgets/containers/layout components and `Ui*Ext` extension traits for convenience helpers.
+- `egui`: compatibility facade that re-exports both split surfaces and keeps existing ergonomics.
+
+Most applications should continue to depend on `egui` unless they explicitly want lower-level substrate-only (`egui-core`) or component-only (`egui-components`) integration points.
+
 ## Demo
 
 [Click to run egui web demo](https://www.egui.rs/#demo) (works in any browser with Wasm and WebGL support). Uses [`eframe`](https://github.com/emilk/egui/tree/main/crates/eframe).

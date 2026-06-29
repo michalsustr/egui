@@ -2,16 +2,16 @@
 name = "egui-core"
 version.workspace = true
 authors = ["Emil Ernerfeldt <emil.ernerfeldt@gmail.com>"]
-description = "Core compatibility crate for egui split migration"
+description = "Semantic substrate for the split egui architecture"
 edition.workspace = true
 rust-version.workspace = true
 homepage = "https://github.com/emilk/egui"
 license.workspace = true
-readme = "../../README.md"
+readme = "README.md"
 repository = "https://github.com/emilk/egui"
 categories = ["gui", "game-development"]
 keywords = ["gui", "imgui", "immediate", "portable", "gamedev"]
-include = ["../../LICENSE-APACHE", "../../LICENSE-MIT", "../egui/src/**/*.rs", "Cargo.toml"]
+include = ["../../LICENSE-APACHE", "../../LICENSE-MIT", "../egui/src/**/*.rs", "README.md", "Cargo.toml"]
 
 [lints]
 workspace = true
