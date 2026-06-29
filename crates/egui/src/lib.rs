@@ -421,6 +421,8 @@ pub mod style;
 pub mod text_selection;
 mod ui;
 mod ui_builder;
+#[path = "../../egui-components/src/ui_ext.rs"]
+pub mod ui_ext;
 mod ui_stack;
 pub mod util;
 pub mod viewport;
@@ -491,6 +493,7 @@ pub use self::{
     style::{FontSelection, Spacing, Style, TextStyle, Visuals},
     text::{Galley, TextFormat},
     ui::Ui,
+    ui_ext::{UiColorExt, UiContainersExt, UiMenuExt, UiTextExt, UiWidgetsExt},
     ui_builder::{IdSource, UiBuilder},
     ui_stack::*,
     viewport::*,

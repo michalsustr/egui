@@ -147,9 +147,10 @@ Core rule: no direct dependency on concrete default component implementations.
    - Keep temporary compatibility wiring until the facade migration is complete.
    - Note: completed by scaffolding `egui-core`/`egui-components`, moving modules with `git mv`, and path-wiring `crates/egui/src/lib.rs` to the relocated component sources for compile-stable compatibility.
 
-2. **Move `Ui` shortcuts to extension traits**
+2. **[x] Move `Ui` shortcuts to extension traits**
    - Add `egui-components` `Ui` extension traits grouped by concern (`UiTextExt`, `UiWidgetsExt`, `UiColorExt`, `UiContainersExt`, `UiMenuExt`).
    - Leave temporary forwarding/inherent compatibility as needed during migration.
+   - Note: completed by introducing grouped `Ui` extension traits in `egui-components` and converting core `Ui` convenience methods into compatibility forwarders to the trait implementations.
 
 3. **Rebuild `egui` facade compatibility**
    - Add explicit facade surface (`egui::core`, `egui::components`) while preserving root-level ergonomic re-exports.
