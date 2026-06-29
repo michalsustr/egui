@@ -502,6 +502,81 @@ pub use self::{
     widgets::*,
 };
 
+/// Split-architecture facade for substrate primitives.
+///
+/// This namespace mirrors the compatibility goal of `egui-core`,
+/// while root-level re-exports remain available for ergonomic usage.
+pub mod core {
+    pub use crate::{
+        accesskit_root_id,
+        atomics::*,
+        cache,
+        context::{Context, RepaintCause, RequestRepaintInfo},
+        data::{
+            Key, UserData,
+            input::*,
+            output::{
+                self, CursorIcon, CustomCursorImage, FullOutput, OpenUrl, OutputCommand,
+                PlatformOutput, UserAttentionType, WidgetInfo,
+            },
+        },
+        debug_text, ecolor, emath, epaint,
+        epaint::text::TextWrapMode,
+        id::{AsId, Id, IdMap, IdSet},
+        id_salt::{AsIdSalt, IdSalt},
+        input_state::{InputOptions, InputState, MultiTouchInfo, PointerState, SurrenderFocusOn},
+        introspection,
+        layers::{LayerId, Order},
+        layout::*,
+        load,
+        load::SizeHint,
+        memory::{FocusDirection, Memory, Options, Theme, ThemePreference},
+        os,
+        painter::Painter,
+        plugin::Plugin,
+        response::{InnerResponse, Response},
+        sense::Sense,
+        special_emojis,
+        style::{FontSelection, Spacing, Style, TextStyle, Visuals},
+        text,
+        text::{Galley, TextFormat},
+        text_selection,
+        ui::Ui,
+        ui_builder::{IdSource, UiBuilder},
+        ui_stack::*,
+        util, viewport, viewport::*,
+        warn_if_debug_build,
+        widget_rect::{InteractOptions, WidgetRect, WidgetRects},
+        widget_style,
+        widget_text::{RichText, WidgetText},
+        widgets::{Widget, WidgetWithState},
+        Color32, Rgba, WidgetType,
+    };
+}
+
+/// Split-architecture facade for built-in default widgets and containers.
+///
+/// This namespace mirrors the compatibility goal of `egui-components`,
+/// while root-level re-exports remain available for ergonomic usage.
+pub mod components {
+    pub use crate::{
+        containers::{menu::MenuBar, *},
+        grid::Grid,
+        ui_ext::{UiColorExt, UiContainersExt, UiMenuExt, UiTextExt, UiWidgetsExt},
+        widgets::*,
+    };
+
+    /// Convenience trait imports for moved `Ui` methods.
+    pub mod prelude {
+        pub use crate::ui_ext::prelude::*;
+    }
+}
+
+/// Convenience imports for extension traits used by moved `Ui` methods.
+pub mod prelude {
+    pub use crate::ui_ext::prelude::*;
+}
+
 // ----------------------------------------------------------------------------
 
 /// Helper function that adds a label when compiling with debug assertions enabled.

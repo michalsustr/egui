@@ -152,9 +152,10 @@ Core rule: no direct dependency on concrete default component implementations.
    - Leave temporary forwarding/inherent compatibility as needed during migration.
    - Note: completed by introducing grouped `Ui` extension traits in `egui-components` and converting core `Ui` convenience methods into compatibility forwarders to the trait implementations.
 
-3. **Rebuild `egui` facade compatibility**
+3. **[x] Rebuild `egui` facade compatibility**
    - Add explicit facade surface (`egui::core`, `egui::components`) while preserving root-level ergonomic re-exports.
    - Add an `egui::prelude` (and/or root-level trait re-exports) so moved `Ui` methods remain easy to use.
+   - Note: completed by adding `egui::core`, `egui::components`, and `egui::prelude` namespace re-exports while retaining existing root-level exports and trait re-exports for compatibility.
 
 4. **Update internal dependents**
    - Verify workspace and critical dependent crates build against the split architecture.
