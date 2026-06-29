@@ -162,13 +162,14 @@ Core rule: no direct dependency on concrete default component implementations.
    - Update architecture/readme/crate docs to reflect new boundaries.
    - Note: completed by validating `cargo check --workspace` plus targeted dependent checks (`eframe`, `egui-winit`, `egui-wgpu`, `egui_glow`), and updating architecture plus crate/readme docs to document `egui` facade vs `egui-core`/`egui-components` boundaries.
 
-5. **Validation and rollout safety**
+5. **[x] Validation and rollout safety**
    - Add focused facade compatibility tests in `tests/egui_tests/tests/` (e.g. a new `facade_compat.rs`) covering common helpers:
      - `ui.button(...)`
      - `ui.checkbox(...)`
      - `ui.menu_button(...)`
      - `ui.text_edit_singleline(...)`
    - Add/refresh migration guide at repo root (e.g. `MIGRATION.md`) with old-usage to split-architecture mapping.
+   - Note: completed by adding `tests/egui_tests/tests/facade_compat.rs`, refreshing root `MIGRATION.md` with old-usage to split mapping, and running required workspace validation checks plus the targeted facade compatibility test.
 
 ## How To Validate Correctness
 
