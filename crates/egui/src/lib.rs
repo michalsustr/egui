@@ -3,7 +3,13 @@
 
 pub use egui_core as core;
 pub use egui_components as components;
+pub use egui_core::*;
 pub use egui_components::*;
+
+/// Convenience imports for batteries-included `egui` usage.
+pub mod prelude {
+    pub use crate::components::prelude::*;
+}
 
 /// A small set of emoji/icon string constants used by demos and examples.
 pub mod special_emojis {

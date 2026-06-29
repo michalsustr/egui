@@ -9,7 +9,6 @@ pub mod cache;
 pub mod containers;
 mod context;
 mod data;
-#[path = "../../egui/src/debug_text.rs"]
 pub mod debug_text;
 mod drag_and_drop;
 #[path = "../../egui-components/src/layout/grid.rs"]
@@ -33,7 +32,6 @@ pub mod response;
 mod sense;
 pub mod style;
 pub mod text_selection;
-#[path = "../../egui/src/introspection.rs"]
 pub mod introspection;
 mod ui;
 mod ui_builder;
