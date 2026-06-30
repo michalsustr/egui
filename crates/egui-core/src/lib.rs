@@ -420,6 +420,8 @@ mod sense;
 pub mod style;
 pub mod text_selection;
 mod ui;
+#[path = "../../egui-components/src/ui_extensions.rs"]
+mod ui_extensions;
 mod ui_builder;
 mod ui_stack;
 pub mod util;

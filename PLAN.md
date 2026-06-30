@@ -201,12 +201,13 @@ This section is intentionally reset for re-execution. The prior run is considere
      - `Button`, `Checkbox`, `Window`, `Grid`, `TextEdit` resolve from `egui-components` exports.
    - Completed 2026-06-30: moved default widget/container modules and grid component API into `crates/egui-components/src` with `git mv`, kept `widgets/image.rs`, `containers/frame.rs`, `containers/area.rs`, and `GridLayout` substrate/state logic in `egui-core`, materialized `crates/egui-components/Cargo.toml` + `src/lib.rs`, and validated `cargo check -p egui-components` plus `cargo check -p egui`.
 
-3. **Phase 3: Extract `Ui` helper surface to extension traits**
+3. **[x] Phase 3: Extract `Ui` helper surface to extension traits**
    - Implement grouped traits in `egui-components` (`UiTextExt`, `UiWidgetsExt`, `UiColorExt`, `UiContainersExt`, `UiMenuExt`).
    - Move helper method implementations from core into trait impls.
    - Move `Response` popup helpers to extension traits (facade-owned API surface).
    - In `egui-core::Ui`, keep only substrate semantics and minimal migration forwarding where strictly required.
    - Define end-state target to remove temporary forwarding in a follow-up cleanup commit if needed.
+   - Completed 2026-06-30: added grouped `Ui*Ext` traits and `ResponsePopupExt` in `egui-components/src/ui_extensions.rs`, exported them via crate root + `prelude`, and converted `egui-core::Ui`/`Response` helper APIs into forwarding shims targeting the trait implementations.
 
 4. **Phase 4: Rebuild `egui` as compatibility facade only**
    - Make `crates/egui` depend on `egui-core` + `egui-components`.

@@ -1006,14 +1006,14 @@ impl Response {
     ///
     /// See also: [`Ui::menu_button`] and [`Ui::close`].
     pub fn context_menu(&self, add_contents: impl FnOnce(&mut Ui)) -> Option<InnerResponse<()>> {
-        Popup::context_menu(self).show(add_contents)
+        crate::ui_extensions::ResponsePopupExt::context_menu(self, add_contents)
     }
 
     /// Returns whether a context menu is currently open for this widget.
     ///
     /// See [`Self::context_menu`].
     pub fn context_menu_opened(&self) -> bool {
-        Popup::context_menu(self).is_open()
+        crate::ui_extensions::ResponsePopupExt::context_menu_opened(self)
     }
 
     /// Draw a debug rectangle over the response displaying the response's id and whether it is
