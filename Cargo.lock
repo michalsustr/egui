@@ -1302,7 +1302,17 @@ dependencies = [
 name = "egui"
 version = "0.35.0"
 dependencies = [
+ "egui-components",
  "egui-core",
+]
+
+[[package]]
+name = "egui-components"
+version = "0.35.0"
+dependencies = [
+ "egui-core",
+ "emath",
+ "epaint",
 ]
 
 [[package]]

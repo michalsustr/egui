@@ -1,21 +1,32 @@
-//! Containers are pieces of the UI which wraps other pieces of UI. Examples: [`Window`], [`ScrollArea`], [`Resize`], [`Panel`], etc.
-//!
-//! For instance, a [`Frame`] adds a frame and background to some contained UI.
+//! Core container substrate and exceptions that stay in egui-core.
 
 pub(crate) mod area;
+#[path = "../../../egui-components/src/containers/close_tag.rs"]
 mod close_tag;
+#[path = "../../../egui-components/src/containers/collapsing_header.rs"]
 pub mod collapsing_header;
+#[path = "../../../egui-components/src/containers/combo_box.rs"]
 mod combo_box;
 pub mod frame;
+#[path = "../../../egui-components/src/containers/menu.rs"]
 pub mod menu;
+#[path = "../../../egui-components/src/containers/modal.rs"]
 pub mod modal;
+#[path = "../../../egui-components/src/containers/panel.rs"]
 pub mod panel;
+#[path = "../../../egui-components/src/containers/popup.rs"]
 mod popup;
+#[path = "../../../egui-components/src/containers/resize.rs"]
 pub(crate) mod resize;
+#[path = "../../../egui-components/src/containers/scene.rs"]
 mod scene;
+#[path = "../../../egui-components/src/containers/scroll_area.rs"]
 pub mod scroll_area;
+#[path = "../../../egui-components/src/containers/sides.rs"]
 mod sides;
+#[path = "../../../egui-components/src/containers/tooltip.rs"]
 mod tooltip;
+#[path = "../../../egui-components/src/containers/window.rs"]
 pub(crate) mod window;
 
 pub use {

@@ -397,6 +397,8 @@ mod data;
 pub mod debug_text;
 mod drag_and_drop;
 pub(crate) mod grid;
+#[path = "../../egui-components/src/layout/grid.rs"]
+mod grid_api;
 pub mod gui_zoom;
 mod hit_test;
 mod id;
@@ -461,7 +463,7 @@ pub mod text {
 
 pub use self::{
     atomics::*,
-    containers::{menu::MenuBar, *},
+    containers::*,
     context::{Context, RepaintCause, RequestRepaintInfo},
     data::{
         Key, UserData,
@@ -473,7 +475,7 @@ pub use self::{
     },
     drag_and_drop::DragAndDrop,
     epaint::text::TextWrapMode,
-    grid::Grid,
+    grid_api::Grid,
     id::{AsId, Id, IdMap, IdSet},
     id_salt::{AsIdSalt, IdSalt},
     input_state::{InputOptions, InputState, MultiTouchInfo, PointerState, SurrenderFocusOn},
