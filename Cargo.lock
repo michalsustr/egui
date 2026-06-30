@@ -1302,6 +1302,13 @@ dependencies = [
 name = "egui"
 version = "0.35.0"
 dependencies = [
+ "egui-core",
+]
+
+[[package]]
+name = "egui-core"
+version = "0.35.0"
+dependencies = [
  "accesskit",
  "ahash",
  "backtrace",

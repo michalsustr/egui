@@ -1,0 +1,57 @@
+[package]
+name = "egui-core"
+version.workspace = true
+authors = ["Emil Ernerfeldt <emil.ernerfeldt@gmail.com>"]
+description = "Core semantic substrate for egui"
+edition.workspace = true
+rust-version.workspace = true
+homepage = "https://github.com/emilk/egui"
+license.workspace = true
+readme = "../../README.md"
+repository = "https://github.com/emilk/egui"
+categories = ["gui", "game-development"]
+keywords = ["gui", "imgui", "immediate", "portable", "gamedev"]
+include = ["../../LICENSE-APACHE", "../../LICENSE-MIT", "**/*.rs", "Cargo.toml"]
+
+[lints]
+workspace = true
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--generate-link-to-definition"]
+
+[lib]
+
+[features]
+default = ["default_fonts"]
+
+bytemuck = ["epaint/bytemuck"]
+callstack = ["dep:backtrace"]
+cint = ["epaint/cint"]
+color-hex = ["epaint/color-hex"]
+default_fonts = ["epaint/default_fonts"]
+mint = ["epaint/mint"]
+persistence = ["serde", "epaint/serde", "ron"]
+rayon = ["epaint/rayon"]
+serde = ["dep:serde", "epaint/serde", "accesskit/serde"]
+unity = ["epaint/unity"]
+_override_unity = ["epaint/_override_unity"]
+
+[dependencies]
+emath = { workspace = true, default-features = false }
+epaint = { workspace = true, default-features = false }
+
+accesskit.workspace = true
+ahash.workspace = true
+bitflags.workspace = true
+itertools.workspace = true
+log.workspace = true
+nohash-hasher.workspace = true
+profiling.workspace = true
+smallvec.workspace = true
+unicode-segmentation.workspace = true
+
+backtrace = { workspace = true, optional = true }
+document-features = { workspace = true, optional = true }
+ron = { workspace = true, optional = true }
+serde = { workspace = true, optional = true, features = ["derive", "rc"] }

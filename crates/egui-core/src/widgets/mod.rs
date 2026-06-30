@@ -133,3 +133,6 @@ pub fn global_theme_preference_buttons(ui: &mut Ui) {
     theme_preference.radio_buttons(ui);
     ui.ctx().set_theme(theme_preference);
 }
+
+// ----------------------------------------------------------------------------
+

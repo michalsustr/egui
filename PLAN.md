@@ -177,7 +177,7 @@ This section is intentionally reset for re-execution. The prior run is considere
 - This applies to all moved modules (`widgets/*`, `containers/*`, `grid.rs`, and any moved tests/docs).
 - Only newly created files should be added normally; only relocations must use `git mv`.
 
-1. **Phase 1: Materialize `egui-core` as a real crate**
+1. **[x] Phase 1: Materialize `egui-core` as a real crate**
    - Create `crates/egui-core/src/lib.rs` and move substrate modules from `crates/egui/src` into `crates/egui-core/src` using `git mv`.
    - Minimum moved set (can include more as needed for compile integrity):
      - `context`, `data`, `id`, `id_salt`, `input_state`, `interaction`, `layout`, `response`, `sense`
@@ -189,6 +189,7 @@ This section is intentionally reset for re-execution. The prior run is considere
    - **Phase 1 acceptance gate (hard fail if unmet):**
      - `egui-core` has non-trivial source tree under `crates/egui-core/src`.
      - `egui-core/Cargo.toml` does not use `[lib].path = "../egui/src/lib.rs"` (or equivalent cross-crate lib path hack).
+   - Completed 2026-06-30: moved `crates/egui/src` implementation modules into `crates/egui-core/src` via `git mv`, added `crates/egui-core/Cargo.toml` rooted at `src/lib.rs`, rewired `crates/egui` to facade re-exports, and validated `cargo check -p egui-core` plus `cargo check -p egui`.
 
 2. **Phase 2: Materialize `egui-components` ownership**
    - Move/retain default widgets, containers, and the `Grid` component API in `crates/egui-components/src`, except `widgets/image.rs`, `containers/frame.rs`, `containers/area.rs`, and `GridLayout` + required grid substrate/state dependencies which stay in `egui-core`.
