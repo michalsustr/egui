@@ -209,7 +209,7 @@ This section is intentionally reset for re-execution. The prior run is considere
    - Define end-state target to remove temporary forwarding in a follow-up cleanup commit if needed.
    - Completed 2026-06-30: added grouped `Ui*Ext` traits and `ResponsePopupExt` in `egui-components/src/ui_extensions.rs`, exported them via crate root + `prelude`, and converted `egui-core::Ui`/`Response` helper APIs into forwarding shims targeting the trait implementations.
 
-4. **Phase 4: Rebuild `egui` as compatibility facade only**
+4. **[x] Phase 4: Rebuild `egui` as compatibility facade only**
    - Make `crates/egui` depend on `egui-core` + `egui-components`.
    - Materialize facade-only extension traits for:
      - `Context` debug/inspection UI (`memory_ui`, `inspection_ui`, `style_ui`)
@@ -221,6 +221,7 @@ This section is intentionally reset for re-execution. The prior run is considere
    - **Phase 4 acceptance gate (hard fail if unmet):**
      - `crates/egui/src` no longer contains owned copies of moved core/components implementations.
      - Public facade API remains source-compatible for common usage (`ui.button`, etc.).
+   - Completed 2026-06-30: kept `crates/egui/src` as facade glue only, added facade-owned extension trait surface for `Context` debug UI, `Theme` toggle helper, and response popup helpers, exposed `gui_zoom::zoom_menu_buttons` via facade surface, and validated `cargo check -p egui` plus `cargo check --workspace`.
 
 5. **Phase 5: Dependents, validation, docs, and migration safety**
    - Validate internal dependents (`eframe`, `egui-winit`, `egui-wgpu`, `egui_glow`, `egui_extras`, `egui_demo_lib`, `egui_demo_app`, `egui_kittest`).
