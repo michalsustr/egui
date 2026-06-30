@@ -9,7 +9,25 @@ The crates in this repository are: `egui, emath, epaint, epaint_default_fonts, e
 
 ### `egui`: The main GUI library.
 Example code: `if ui.button("Click me").clicked() { … }`
-This is the crate where the bulk of the code is at. `egui` depends only on `emath` and `epaint`.
+`egui` is now a compatibility facade over `egui-core` and `egui-components`.
+It preserves batteries-included ergonomics and re-exports both split crates.
+
+### `egui-core`: semantic UI substrate
+Core runtime primitives used by all integrations and component layers:
+
+- `Context`, `Ui`, `Response`, runtime state, input, layout and painting substrate
+- `Widget`/`WidgetWithState` traits
+- core containers/primitives like `Area`/`Frame` and `GridLayout` substrate
+
+`egui-core` has no dependency on default concrete widget/container implementations.
+
+### `egui-components`: default widgets and convenience APIs
+Default widgets, containers, and layout APIs that build on top of `egui-core`, including:
+
+- built-in widget/component implementations (`Button`, `TextEdit`, `Window`, `Grid`, etc.)
+- extension-trait `Ui` and `Response` helper surfaces exposed via `egui_components::prelude`
+
+Facade-only helper extensions are re-exported by `egui::prelude`.
 
 ### `emath`: minimal 2D math library
 Examples: `Vec2, Pos2, Rect, lerp, remap`

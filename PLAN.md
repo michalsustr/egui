@@ -223,12 +223,13 @@ This section is intentionally reset for re-execution. The prior run is considere
      - Public facade API remains source-compatible for common usage (`ui.button`, etc.).
    - Completed 2026-06-30: kept `crates/egui/src` as facade glue only, added facade-owned extension trait surface for `Context` debug UI, `Theme` toggle helper, and response popup helpers, exposed `gui_zoom::zoom_menu_buttons` via facade surface, and validated `cargo check -p egui` plus `cargo check --workspace`.
 
-5. **Phase 5: Dependents, validation, docs, and migration safety**
+5. **[x] Phase 5: Dependents, validation, docs, and migration safety**
    - Validate internal dependents (`eframe`, `egui-winit`, `egui-wgpu`, `egui_glow`, `egui_extras`, `egui_demo_lib`, `egui_demo_app`, `egui_kittest`).
    - Add/maintain focused facade compatibility tests (`tests/egui_tests/tests/facade_compat.rs`).
    - Refresh root `MIGRATION.md` with old -> new mapping and explicit import guidance.
    - Document trait import/prelude expectations for facade-owned extension methods on `Context`, `Theme`, and `Response`.
    - Update `README.md`, crate READMEs, and `ARCHITECTURE.md` to match the final boundaries.
+   - Completed 2026-06-30: validated all listed internal dependents with `cargo check`, added `tests/egui_tests/tests/facade_compat.rs` covering facade and split trait surfaces, published root `MIGRATION.md` import/mapping guidance, and aligned root docs (`README.md`, `ARCHITECTURE.md`) with core/components/facade boundaries.
 
 ## How To Validate Correctness
 

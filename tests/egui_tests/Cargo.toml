@@ -10,6 +10,8 @@ ignored = ["image"] # We need the png feature
 
 [dev-dependencies]
 egui = { workspace = true, default-features = true }
+egui-components = { workspace = true, default-features = true }
+egui-core = { workspace = true, default-features = true }
 egui_kittest = { workspace = true, features = ["snapshot", "wgpu"] }
 egui_extras = { workspace = true, features = ["image"] }
 image = { workspace = true, features = ["png"] }

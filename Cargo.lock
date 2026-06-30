@@ -1500,6 +1500,8 @@ name = "egui_tests"
 version = "0.35.0"
 dependencies = [
  "egui",
+ "egui-components",
+ "egui-core",
  "egui_extras",
  "egui_kittest",
  "image",
